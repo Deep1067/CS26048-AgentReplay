@@ -71,6 +71,28 @@ def test_new_visitors_land_in_the_replay_guide():
     assert 'savedSection && savedSection !== "overview" ? savedSection : "replay-guide"' in source
 
 
+def test_secondary_tools_are_grouped_in_an_accessible_dropdown():
+    html = APP_HTML.read_text(encoding="utf-8")
+    source = APP_JS.read_text(encoding="utf-8")
+    css = APP_CSS.read_text(encoding="utf-8")
+    tools_menu = html.split('<details id="tools-menu"', 1)[1].split("</details>", 1)[0]
+
+    assert "<summary" in tools_menu
+    assert "<b>Tools</b>" in tools_menu
+    for tab, label in (
+        ("cost", "Usage & Costs"),
+        ("playground", "AI Playground"),
+        ("live", "Live Monitor / Run"),
+        ("detector", "Detector Rules"),
+    ):
+        assert f'data-tab="{tab}"' in tools_menu
+        assert f'aria-label="{label}"' in tools_menu
+    assert 'new Set(["cost", "playground", "live", "detector"])' in source
+    assert "toolsMenu.open = toolsTabNames.has(tabName)" in source
+    assert "if (link.dataset.tab) switchTab(link.dataset.tab)" in source
+    assert ".sidebar-tools-links" in css
+
+
 def test_external_fonts_do_not_block_initial_script_loading():
     html = APP_HTML.read_text(encoding="utf-8")
     source = APP_JS.read_text(encoding="utf-8")

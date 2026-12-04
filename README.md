@@ -372,8 +372,9 @@ workspace tools remain available in the navigation.
   submitted model-only call is recorded incrementally and can be inspected/evaluated in its session.
   The monitor does not stream provider tokens. Fixed demo scenarios remain available only when
   `LIVE_RUN_ENABLED` is enabled and remote requests pass the same token check.
-- **Navigation**: A collapsible sidebar selects one workspace view at a time; the selected session
-  remains available as shared context and the session list is shown on Traces.
+- **Navigation**: A collapsible sidebar selects one workspace view at a time; Usage & Costs,
+  AI Playground, Live Monitor / Run, and Detector Rules are grouped under the Tools dropdown.
+  The selected session remains available as shared context and the session list is shown on Traces.
 
 ## ☁️ Vercel Deployment
 

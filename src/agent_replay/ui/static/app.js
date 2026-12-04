@@ -95,6 +95,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const tabPanels = document.querySelectorAll(".tab-panel");
   const sidebarLinks = document.querySelectorAll(".sidebar-link");
   const sidebar = document.getElementById("app-sidebar");
+  const toolsMenu = document.getElementById("tools-menu");
+  const toolsTabNames = new Set(["cost", "playground", "live", "detector"]);
   const sidebarToggle = document.getElementById("sidebar-toggle");
   const mobileNavToggle = document.getElementById("mobile-nav-toggle");
   const sidebarOverlay = document.getElementById("sidebar-overlay");
@@ -174,6 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
         link.removeAttribute("aria-current");
       }
     });
+    toolsMenu.open = toolsTabNames.has(tabName);
     sessionsSidebar.classList.toggle("hidden", tabName !== "timeline");
     sessionContext.textContent = currentSessionData
       ? `Session: ${currentSessionData.session_id}`
@@ -921,7 +924,11 @@ document.addEventListener("DOMContentLoaded", () => {
       mobileNavToggle.setAttribute("aria-label", "Open navigation");
     }
   });
-  sidebarLinks.forEach(link => link.addEventListener("click", () => switchTab(link.dataset.tab)));
+  sidebarLinks.forEach(link => {
+    link.addEventListener("click", () => {
+      if (link.dataset.tab) switchTab(link.dataset.tab);
+    });
+  });
 
   const detectorFields = [
     ["max_repeated_tool_calls", "Repeat-call count", "1"],

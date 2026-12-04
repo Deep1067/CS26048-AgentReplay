@@ -157,7 +157,16 @@ body {
 .sidebar-link:hover, .sidebar-link.active { background: var(--accent-blue-bg); color: var(--text-primary); }
 .sidebar-link span { font-size: 17px; min-width: 20px; text-align: center; }
 .sidebar-link b { font-size: 12px; font-weight: 600; white-space: nowrap; }
+.sidebar-tools { width: 100%; }
+.sidebar-tools > summary { list-style: none; }
+.sidebar-tools > summary::-webkit-details-marker { display: none; }
+.sidebar-tools[open] > summary { color: var(--text-primary); }
+.sidebar-tools-links { border-left: 1px solid var(--border-color); margin: 0 0 4px 20px; padding-left: 6px; }
+.sidebar-tools-links .sidebar-link { padding-block: 8px; }
+.tools-menu-toggle .tools-chevron { font-size: 12px; margin-left: auto; transition: transform var(--motion-fast) var(--motion-ease); }
+.sidebar-tools[open] .tools-chevron { transform: rotate(180deg); }
 .app-sidebar.collapsed .sidebar-link b { display: none; }
+.app-sidebar.collapsed .tools-menu-toggle .tools-chevron { display: none; }
 .sidebar-overlay { display: none; }
 .session-context {
   max-width: 260px;
@@ -1052,6 +1061,7 @@ textarea:disabled {
 
 .sidebar-toggle:hover,
 .sidebar-link:hover,
+.tools-menu-toggle:hover,
 .tab-btn:hover,
 .filter-btn:hover {
   background: var(--bg-card-hover);

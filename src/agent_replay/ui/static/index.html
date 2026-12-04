@@ -38,10 +38,19 @@
         <button class="sidebar-link" data-tab="overview"><span>⌂</span><b>Overview</b></button>
         <button class="sidebar-link" data-tab="replay"><span>↪</span><b>Replay</b></button>
         <button class="sidebar-link" data-tab="experiment"><span>◇</span><b>Experiments</b></button>
-        <button class="sidebar-link" data-tab="cost"><span>$</span><b>Usage & Costs</b></button>
-        <button class="sidebar-link" data-tab="playground"><span>✦</span><b>AI Playground</b></button>
-        <button class="sidebar-link" data-tab="live"><span>◉</span><b>Live Monitor / Run</b></button>
-        <button class="sidebar-link" data-tab="detector"><span>⚑</span><b>Detector Rules</b></button>
+        <details id="tools-menu" class="sidebar-tools">
+          <summary class="sidebar-link tools-menu-toggle" aria-label="Toggle tools menu">
+            <span aria-hidden="true">+</span>
+            <b>Tools</b>
+            <span class="tools-chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="sidebar-tools-links">
+            <button class="sidebar-link" data-tab="cost" aria-label="Usage & Costs"><span aria-hidden="true">$</span><b>Usage & Costs</b></button>
+            <button class="sidebar-link" data-tab="playground" aria-label="AI Playground"><span aria-hidden="true">✦</span><b>AI Playground</b></button>
+            <button class="sidebar-link" data-tab="live" aria-label="Live Monitor / Run"><span aria-hidden="true">◉</span><b>Live Monitor / Run</b></button>
+            <button class="sidebar-link" data-tab="detector" aria-label="Detector Rules"><span aria-hidden="true">⚑</span><b>Detector Rules</b></button>
+          </div>
+        </details>
       </nav>
     </aside>
     <!-- Left Sidebar: Session List -->
