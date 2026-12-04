@@ -2272,5 +2272,6 @@ document.addEventListener("DOMContentLoaded", () => {
   launchLiveModelBtn.addEventListener("click", launchLiveModelRun);
 
   fetchSessions();
-  switchTab(window.localStorage.getItem("agent-replay-section") || "overview");
+  const savedSection = window.localStorage.getItem("agent-replay-section");
+  switchTab(savedSection && savedSection !== "overview" ? savedSection : "replay-guide");
 });

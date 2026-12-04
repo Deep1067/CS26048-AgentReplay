@@ -15,7 +15,7 @@
       <div class="logo-icon">⚡</div>
       <div>
         <h1 class="app-title">agent-replay</h1>
-        <p class="app-subtitle">Agent Observability & Deterministic Replay</p>
+        <p class="app-subtitle">Replay and debug recorded agent runs</p>
       </div>
     </div>
     <div class="header-actions">
@@ -33,9 +33,9 @@
     <aside class="app-sidebar" id="app-sidebar">
       <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-label="Collapse navigation">☰</button>
       <nav class="sidebar-nav" aria-label="Primary navigation">
-        <button class="sidebar-link active" data-tab="overview"><span>⌂</span><b>Overview</b></button>
+        <button class="sidebar-link active" data-tab="replay-guide"><span>◇</span><b>Replay Guide</b></button>
         <button class="sidebar-link" data-tab="timeline"><span>◌</span><b>Traces</b></button>
-        <button class="sidebar-link" data-tab="replay-guide"><span>◇</span><b>Replay Guide</b></button>
+        <button class="sidebar-link" data-tab="overview"><span>⌂</span><b>Overview</b></button>
         <button class="sidebar-link" data-tab="replay"><span>↪</span><b>Replay</b></button>
         <button class="sidebar-link" data-tab="experiment"><span>◇</span><b>Experiments</b></button>
         <button class="sidebar-link" data-tab="cost"><span>$</span><b>Usage & Costs</b></button>
@@ -57,7 +57,7 @@
 
     <!-- Main Content Area: Session Details & Timeline -->
     <main class="main-content">
-      <section id="tab-timeline" class="tab-panel active" data-panel="timeline">
+      <section id="tab-timeline" class="tab-panel" data-panel="timeline" hidden>
         <div id="no-session-selected" class="empty-state">
           <div class="empty-icon">🔍</div>
           <h3>Select a session to view timeline</h3>
@@ -196,7 +196,7 @@
         </div>
       </section>
 
-      <section id="tab-replay-guide" class="tab-panel" data-panel="replay-guide" hidden>
+      <section id="tab-replay-guide" class="tab-panel active" data-panel="replay-guide">
         <div class="panel-card replay-guide">
           <h2>Replay Guide</h2>
           <p class="text-muted">

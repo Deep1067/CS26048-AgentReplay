@@ -345,6 +345,9 @@ Launch the FastAPI observability dashboard:
 uvicorn agent_replay.api:app --reload --host 127.0.0.1 --port 8000
 ```
 Open your browser to: **[http://127.0.0.1:8000](http://127.0.0.1:8000)**
+New visitors land on **Replay Guide**, the primary workflow for inspecting a recorded run,
+validating its recorded calls, and (for supported sessions) creating a controlled fork. Other
+workspace tools remain available in the navigation.
 
 ### Features:
 - **Session Explorer**: Browse past sessions with start time, duration, and cost availability.

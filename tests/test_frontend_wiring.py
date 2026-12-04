@@ -60,6 +60,17 @@ def test_session_picker_is_keyboard_accessible():
     )
 
 
+def test_new_visitors_land_in_the_replay_guide():
+    html = APP_HTML.read_text(encoding="utf-8")
+    source = APP_JS.read_text(encoding="utf-8")
+
+    assert 'class="sidebar-link active" data-tab="replay-guide"' in html
+    assert 'id="tab-replay-guide" class="tab-panel active" data-panel="replay-guide"' in html
+    assert 'id="tab-timeline" class="tab-panel" data-panel="timeline" hidden' in html
+    assert 'getItem("agent-replay-section")' in source
+    assert 'savedSection && savedSection !== "overview" ? savedSection : "replay-guide"' in source
+
+
 def test_external_fonts_do_not_block_initial_script_loading():
     html = APP_HTML.read_text(encoding="utf-8")
     source = APP_JS.read_text(encoding="utf-8")
